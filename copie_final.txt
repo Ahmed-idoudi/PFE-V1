@@ -1,0 +1,1930 @@
+ 
+République Tunisienne 
+Ministère de l'Enseignement Supérieur et de la Recherche Scientifique 
+ 
+UNIVERSITE DE CARTHAGE 
+INSTITUT SUPÉRIEUR DE GESTION DE BIZERTE 
+ 
+MÉMOIRE DE FIN D’ÉTUDE  
+ 
+En vue de l’obtention du diplôme de licence en business computing 
+PARCOURS:business intelligence 
+ 
+Organisme d'accueil: Société Régionale De Transport De Bizerte 
+ 
+Sujet 
+Gestion assurance groupe maladie pour la société régionale de 
+transport de Bizerte 
+ 
+Réalisé par : 
+SadkaouiMolka 
+Toulgui Nour 
+ 
+Encadrant académique :Dr.ChaabaniYasmine, ISGB 
+Maitre de stage :Mr.KochtMohamed, SRTB 
+ 
+ 
+A.U.2024-2025 
+ 
+ 
+ 
+ 
+J’autorise les étudiantes à faire le dépôt de leur rapport de stage 
+en vue d’une soutenance  
+ 
+Maître de stage, Mr. Kocht Mohamed 
+ 
+ 
+ 
+Signature et cachet  
+ 
+J’autorise les étudiantes Sadkaoui Molka et Toulgui Nour à faire 
+le dépôt de leur rapport de stage en vue d’une soutenance  
+ 
+Encadrant académique Dr, CHAABANI Yassmine 
+ 
+ 
+ 
+Signature et cachet  
+ 
+REMERCIEMENTS 
+Tout d’abord, nous souhaitons adresser nos sincère remerciement à notre sincère gratitude à Mr 
+Kocht Mohamed, notre maitre de stage, pour son accueil chaleureux, son encouragement attentif 
+et les précieux conseils qu’il nous a prodigués tout au long de cette expérience. 
+ 
+Nous remercions également toute l’équipe de la société régionale de transport de Bizerte, qui 
+nous a intégrés avec bienveillance et qui a su rendre notre stage aussi enrichissant que formateur. 
+ 
+Nous tenons également à remercier notre encadrant académique, Mme ChaabaniYassmine, pour 
+son suivi attentif, ses recommandations avisées et le temps qu’il nous consacré tout au long de ce 
+travail. Ses conseils nous ont été d’une grande aide pour mener à bien ce mémoire 
+ 
+Nos remerciements vont également à l’ensemble des professeurs de L’institut supérieur de 
+gestion de Bizerte (ISGB) qui nous ont accompagnés tout au long de notre parcours 
+universitaire. 
+ 
+Nous tenons aussi à remercier vivement les membres de jury qui nous ont fait l’honneur 
+d’évaluer ce travail. 
+ 
+Finalement, nous souhaitons exprimer notre gratitude et notre profonde reconnaissance à toutes 
+les personnes qui, de près ou de loin, ont contribué à la réussite de ce travail, que ce soit par leur 
+soutien, leurs conseils ou leur bienveillance. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Dédicace 
+ 
+À ma chère mère, SAWSSEN 
+Ton amour inconditionnel, ton courage et tes sacrifices sont les piliers de tout ce que j’ai 
+accompli. Tu es mon inspiration au quotidien. Tu as cru en moi même lorsque moi, je doutais. 
+Ce projet, cette étape de ma vie, c’est aussi la tienne. 
+Je te le dédie avec tout l’amour et la reconnaissance qu’un cœur peut porter. 
+ 
+À mon cher père, MEHREZ 
+Ta sagesse, ta patience et ton soutien discret m’ont toujours guidée. 
+Tu es une force tranquille qui m’a appris à avancer avec persévérance et humilité. 
+Merci pour ta confiance et ton amour, toujours présents, même sans mots. 
+Je te dédie ce projet avec tout mon respect et mon affection 
+ 
+.À mes frères, AHMED, ANAS 
+Merci pour votre complicité, vos encouragements et votre soutien inestimable. Vous avez 
+toujours été là pour me pousser à donner le meilleur de moi-même. Ce projet vous est dédié avec 
+affection. 
+ 
+À mes amis, BARAA, MARIEM, EYA, SALMA, HIBA 
+Merci pour votre présence, vos encouragements, vos conseils et votre amitié sincère. Vous avez 
+été une bouffée d’air frais dans les moments de doute. Je vous dédie ce projet avec toute ma 
+gratitude. 
+ 
+À ma binôme, NOUR 
+Ta rigueur, ton implication et ta bonne humeur ont rendu ce travail à la fois sérieux et agréable. 
+Merci pour ton esprit d’équipe et ton engagement sans faille. Ce projet est le fruit de nos efforts 
+partagés, et je suis fière de l’avoir mené avec toi. 
+ 
+ 
+Dédicace 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Liste des abréviations 
+ 
+- SRTB : Société Régionale De Transport De Bizerte 
+- BI :Business Intelligence 
+- NAS :Network Attached Storage 
+- UML :Unified Modeling Language 
+- ETL :Extract – Transform – Load 
+- R² : Proportion de variance expliquée. 
+- MSE : Erreur quadratique moyenne. 
+- RMSE : Erreur moyenne  
+- Validation croisée (cross-vall) : Stabilité des performances. 
+ 
+ 
+ 
+ 
+Table des matières 
+INTRODUCTION GÉNÉRALE............................................................................................... 1 
+CHAPITRE 1 : CONTEXTE GENERALE DU PROJET ....................................................... 2 
+1.1 Introduction...................................................................................................................... 2 
+1.2  Cadre du projet ............................................................................................................... 2 
+1.3 Présentation du projet...................................................................................................... 4 
+1.3.1Étude de l’existant ...................................................................................................... 4 
+1.3.2  Etude comparative .................................................................................................... 4 
+1.3.3Critique de l’existant .................................................................................................. 5 
+1.3.4  Problématique ........................................................................................................... 5 
+1.3.5  Solution proposé ....................................................................................................... 6 
+1.4  Méthodologie adoptée ..................................................................................................... 6 
+1.4.1  Comparaison entre les différentes approches .......................................................... 7 
+1.4.2 Méthode Agile ............................................................................................................ 7 
+1.4.3  Scrum ........................................................................................................................ 8 
+a. 
+Les caractéristique du modèle Scrum .................................................................. 9 
+b. 
+Rôles Scrum .......................................................................................................... 9 
+1.4.4  MéthodologieGimsi ................................................................................................. 10 
+a. 
+Caractéristiques du Gimsi.................................................................................. 11 
+b. 
+Rôle du Gimsi ..................................................................................................... 11 
+1.5 Architecture de l’application ......................................................................................... 12 
+1.6Conclusion ....................................................................................................................... 12 
+CHAPITRE 2 : ANALYSE ET SPECIFICATIONS DES BESOINS ................................... 13 
+2.1 Introduction.................................................................................................................... 13 
+2.2 Identification des besoins ............................................................................................... 13 
+2.2.1 Identification des besoinsfonctionnels ..................................................................... 13 
+2.2.2 Identification des besoins non fonctionnels ............................................................. 14 
+2.3 Product Backlog ............................................................................................................. 15 
+2.4  Langage de modélisation ............................................................................................... 16 
+ 
+2.5 Diagramme de cas d’utilisation global du projet .......................................................... 16 
+2.6 Découpage du projet ...................................................................................................... 17 
+2.7 Environnement de travail .............................................................................................. 18 
+2.7.1 Environnement matériel .......................................................................................... 18 
+2.7.2 Environnement logiciel ............................................................................................ 18 
+2.8 Conclusion ...................................................................................................................... 20 
+CHAPITRE 3 : ÉTUDE ET RÉALISATION DU RELEASE DE DEVELOPPEMENT .... 21 
+3.1 Introduction.................................................................................................................... 21 
+3.2 Installation et configuration du serveur NAS ............................................................... 21 
+3.3 Conception du diagramme de classe : ........................................................................... 23 
+3.4   Sprint 1 : Authentification et gestion des utilisateurs ................................................. 24 
+3.4.1 Analyse et conception .............................................................................................. 25 
+3.4.2 Visualisation du sprint 1 .......................................................................................... 28 
+3.5   Sprint 2 : gestion des actes médicaux et des prestataires ............................................ 30 
+3.5.1 Analyse et conception : ............................................................................................ 30 
+3.5.2 Visualisation du sprint 2 : ........................................................................................ 34 
+3.6   Sprint 3 : Gestion des bordereaux d’envois ................................................................ 36 
+3.6.1Analyse et conception ............................................................................................... 36 
+3.6.2  Visualisation du sprint 3 : ....................................................................................... 38 
+3.7  Sprint4: gestion des bulletins de soins .......................................................................... 39 
+3.7.1Analyse et conception ............................................................................................... 39 
+3.7.2 Visualisation du sprint 4 .......................................................................................... 41 
+3.8  La phase de déploiement :............................................................................................. 41 
+3.9  Conclusion : ................................................................................................................... 42 
+CHAPITRE 4 : ÉTUDE ET RÉALISATION DU REALESE BI .......................................... 43 
+4.1  Introduction................................................................................................................... 43 
+4.2  Théorie et enjeux de BI ................................................................................................. 43 
+4 .2.1  la chaine décisionnelle ............................................................................................ 43 
+4.2.2  Architecture d’un système décisionnelle ................................................................ 44 
+4.2.3 
+Modélisation multidimensionnelle ..................................................................... 44 
+ 
+4.3  Sprint 5 : Collecte des données et identifications des clés de performance ................. 45 
+a. 
+Collecte des données ................................................................................................. 45 
+b. 
+Identifications des clés de performances ................................................................. 45 
+4.4  Sprint 6 : Modélisation dimensionnelle et processus ETL ........................................... 45 
+a. 
+Modélisation dimensionnelle.................................................................................... 45 
+b. 
+Le processus ETL ..................................................................................................... 47 
+4.5  Sprint 7 : Conception des tableaux de bords BI ........................................................... 50 
+a. 
+Connexion à l’entrepôt de données : ....................................................................... 50 
+b. 
+Création des Dashboard : ........................................................................................ 51 
+4.6  Sprint 8 : Analyse prédictive......................................................................................... 53 
+4.6.1 Modes d'apprentissage ............................................................................................ 53 
+4.6.2  Processus d’analyse  prédictive .............................................................................. 54 
+a. 
+Collecte et préparation des données .................................................................. 54 
+b. 
+Modélisation et algorithmes ............................................................................... 54 
+c. 
+Évaluation et Métriques ..................................................................................... 55 
+d. 
+Interprétation des résultats ................................................................................ 56 
+4.7 Conclusion ...................................................................................................................... 57 
+CONCLUSION GENERALE ................................................................................................. 58 
+Bibliographie ........................................................................................................................... 59 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Liste des figures 
+Figure1 : l'organigramme de l'organisme SRTB ..................................................................... 3 
+Figure 2: logo My PGI ............................................................................................................... 4 
+Figure 3.Comparaison entre les différentes approches ............................................................ 7 
+Figure 4 : Comparaison entre kanban et scrum ....................................................................... 8 
+Figure 5.le processus de Scrum ................................................................................................. 9 
+Figure 6: Equipe Scrum .......................................................................................................... 10 
+Figure 7Caractéristiques du Gimsi ......................................................................................... 11 
+Figure 8: Role du Gimsi .......................................................................................................... 11 
+Figure 9: Architecture MVC ................................................................................................... 12 
+Figure 10 Diagramme de cas d'utilisation global ................................................................... 17 
+Figure 11: Découpage du projet .............................................................................................. 17 
+Figure 12:Serveur NAS ........................................................................................................... 21 
+Figure 13:Portainer.io ............................................................................................................. 22 
+Figure 14:Serveur NAS ........................................................................................................... 23 
+Figure 15 : Diagramme de classe ............................................................................................ 23 
+Figure 16: Connexion au serveur HFSQL .............................................................................. 24 
+Figure 17: Centre de contrôle HFSQL ................................................................................... 24 
+Figure 18: Diagramme d'authentification et gestion des utilisateurs .................................... 25 
+Figure 19: Diagramme de séquence de cas d'utilisation "S'authentifier"............................. 26 
+Figure 20:Diagramme de séquence de cas d'utilisation "ajouter un utilisateur" ................. 28 
+Figure 21:Page d’authentification........................................................................................... 29 
+Figure 22: Gestion des utilisateurs .......................................................................................... 30 
+Figure 23:  Diagramme de cas d'utilisation globale du sprint 2 ............................................ 31 
+Figure 24:  Diagramme de séquence de cas d'utilisation "supprimer un acte médical" ...... 32 
+Figure 25:Diagramme de séquence de cas d'utilisation "modifier un prestataire" .............. 34 
+Figure 26: Gestion des actes medicaux ................................................................................... 35 
+Figure 27: Gestion des prestataires(cas de modification) ...................................................... 35 
+Figure28:Diagramme de cas d'utilisation globale de sprint 3 ................................................ 36 
+Figure 29:Diagramme de séquence de cas d'utilisation « créer un bordereau » ................... 37 
+Figure 30: Bordereaud'envois ................................................................................................. 38 
+Figure 31: Ajouter un borderau.............................................................................................. 38 
+ 
+Figure 32: Diagramme de cas d'utilisation du sprint 4 .......................................................... 39 
+Figure 33: Diagramme de séquence de cas d'utilisation "consulter l'historique des 
+bulletins" .................................................................................................................................. 40 
+Figure 34: Bulletins de soins ................................................................................................... 41 
+Figure 35:Consulter l’historique des bulletins ....................................................................... 41 
+Figure 36: Phase de déploiement ............................................................................................ 42 
+Figure 37: Architecture d'un système décisionnelle ............................................................... 44 
+Figure 38:Modéle de l’entrepôt de données ............................................................................ 47 
+Figure 39: Connexion .............................................................................................................. 48 
+Figure 40: Extraction .............................................................................................................. 48 
+Figure 41: Transformation des données ................................................................................. 49 
+Figure 42:  Chargement des dimensions ................................................................................. 49 
+Figure 43: Chargement de table de fait .................................................................................. 49 
+Figure 44: Connexion avec PostgreSQL ................................................................................. 50 
+Figure 45: Vue d'ensemble des soins "SRTB" ....................................................................... 51 
+Figure 46: Activité & Répartition par Agence , direction et Type d’Acte "SRTB" ............. 52 
+Figure 47: Top Actes Médicaux : Fréquentation & Coût Global .......................................... 53 
+Figure 48: Comparaison des modéles d'apprentissage .......................................................... 55 
+Figure 49: Résultat comparés des métriques .......................................................................... 56 
+Figure 50: résultat de prédiction ............................................................................................. 57 
+ 
+ 
+ 
+ 
+ 
+Liste des tableaux 
+ 
+Tableau 1.  La carte d'identité de SRTB .................................................................................. 3 
+Tableau 2. Backlog produit ..................................................................................................... 16 
+Tableau 3: Description des caractéristiques des machines .................................................... 18 
+Tableau 4: Environnement logiciel ......................................................................................... 19 
+Tableau 5: Description textuelle du cas d'utilisation "ajouter un utilisateur" ..................... 26 
+Tableau 6:  Description textuelle de cas d'utilisation « supprimer un acte médical » .......... 32 
+Tableau 7:  description textuelle du cas d'utilisation "modifier un prestataire" .................. 33 
+Tableau 8: Description textuelle de cas d'utilisation créer un bordereau ............................. 37 
+Tableau 9: Description textuelle de cas d'utilisation « consulter l'historique des bulletins de 
+soins » ....................................................................................................................................... 40 
+Tableau 10: Identifications des clés de performances (KPI’s) ............................................... 45 
+Tableau 11 : Identification des tables de dimensions ............................................................. 46 
+Tableau 12: Identification de la table des faits ....................................................................... 46 
+Tableau 13: les bibliothéques utilisés ...................................................................................... 47 
+Tableau 14: Bibliothéque utilisé .............................................................................................. 54 
+ 
+ 
+ 
+1 
+ 
+INTRODUCTION GÉNÉRALE 
+Dans un contexte où la donnée devient un levier stratégique majeur, la Business Intelligence (BI) 
+s'impose aujourd'hui comme un outil indispensable pour toute organisation souhaitant optimiser 
+ses performances, anticiper les tendances et prendre des décisions éclairées. Grâce à la BI, les 
+entreprises peuvent transformer de grandes quantités de données brutes en informations utiles, 
+exploitables à travers des tableaux de bord interactifs, des rapports dynamiques et des analyses 
+prédictives. 
+ 
+La Société Régionale de Transport de Bizerte (SRTB), consciente de l'importance croissante de 
+l’analyse de données, a exprimé le besoin d'améliorer la gestion de son système d’assurance 
+groupe maladie. Le traitement manuel des bulletins de soins, l'absence d'outils de suivi en temps 
+réel et le manque de visibilité sur les coûts médicaux constituent autant de freins à une gestion 
+efficace et stratégique. 
+ 
+C’est dans ce cadre que s’inscrit notre projet de fin d’études, réalisé en vue de l’obtention du 
+diplôme de licence en informatique de gestion, parcours Business Intelligence. Il a pour objectif 
+principal de développer une application de gestion des bulletins de soins intégrant une couche 
+décisionnelle via la BI, ainsi qu’un module d’analyse prédictive capable d’estimer les coûts futurs 
+des actes médicaux. 
+ 
+Le projet comprend plusieurs composantes : la structuration des données dans une base 
+relationnelle, la conception d’un entrepôt de données (Data Warehouse), l’élaboration de tableaux 
+de bord interactifs avec Power BI, et le développement d’un modèle de Machine Learning 
+supervisé pour la prédiction des dépenses de santé. 
+ 
+Ce mémoire est structuré en quatre chapitres. Le premier présente le contexte général du projet et 
+les problématiques rencontrées. Le second est consacré à l’analyse et à la spécification des 
+besoins. Le troisième décrit la phase de développement de l’application, et enfin, le quatrième 
+explore la mise en œuvre de la solution décisionnelle et prédictive. 
+ 
+ 
+ 
+ 
+2 
+ 
+CHAPITRE 1 : CONTEXTE GENERALE DU 
+PROJET 
+ 
+1.1 Introduction  
+Le premier chapitre se compose essentiellement de trois parties .Dans la première partie, nous 
+exposons le cadre du projet et présentons l’organisme d’accueil. La deuxième partie se concentre 
+sur la présentation du projet afin d’identifier l’étude de l’existant. Enfin, on va décrit le choix de 
+la méthodologie adaptée. 
+1.2  Cadre du projet  
+Notre projet se traduit par : ’’ Gestion Assurance Groupe Maladie pour La société régionale de 
+transport de Bizerte’’. Dans le cadre de l’obtention d’une licence en informatique de gestion 
+spécialisé en business intelligence, à l’institut supérieur de gestion de Bizerte. Ce stage a été 
+réalisé à la société régionale de transport de Bizerte, sous la supervision de notre encadrant 
+professionnel Kocht Mohamed et notre encadrant académique Chaabani Yasmine.  
+ Présentation de l’organisme d’accueil  
+La S.R.T.B  (Société Régionale de Transport de Bizerte) a été créée le 12 septembre 1962. Le 1er 
+Février 1988, l’activité de transport de marchandise a été dissociée de la société par la création 
+d’une société régionale de transport de marchandises. Ainsi la SRTB n’a gardé que le transport 
+public de voyageurs en incorporant plusieurs nouvelles lignes exploitées antérieurement par la 
+SNTRI. [1] 
+ La carte d’identité de SRTB  
+ 
+Domaine 
+Information 
+Raison Social 
+SRTB 
+Date de création 
+12 septembre 1962 
+Forme juridique 
+Société Anonyme 
+Capital 
+1.500.000 Dinars 
+3 
+ 
+Effectif 
+706 personnes divisées en trois catégories : cadres, agents de maitrise, et 
+agents d’exécutions 
+Flotte de véhicule 
+214 véhicules divisés en 5 types : Autocar confort, Autocar normal, Bus 
+standard, Bus Articulé, et Minicar 
+Agences 
+Bizerte ville, Menzel Bourguiba,Mateur ,RasJbel, Sejnene, KalaatAndalus 
+Tableau 1. La carte d'identité de SRTB 
+ Le domaine d’activité de la SRTB  
+La SRTB a différentes domaines d’activités désignées pour plusieurs cibles :  
+ Transport urbain : adressé à une large cible, en particulier les adultes citadins.  
+ Transport interurbain : pour les trajets de plus d’une heure.  
+Transport scolaire : pour les élèves et les étudiants.  
+Transport suburbain : entre les villes du gouvernorat de Bizerte.  
+ Transport spécifique : pour les personnels de sociétés dans le cadre de conventions établis avec 
+la « SRTB ».  
+ Présentation de l’organigramme de l’organisme d’accueil  
+ 
+ 
+ 
+ 
+Figure1 : l'organigramme de l'organisme SRTB 
+4 
+ 
+1.3  Présentation du projet  
+Notre projet vise à moderniser la gestion des bulletins de soins des adhérents (agents) de la 
+Société Régionale de Transport de Bizerte (SRTB) à travers le développement d'une application 
+accessible en version desktop 
+L'objectif principal est de fournir une solution complète qui non seulement gère efficacement les 
+données relatives aux dépenses de santé, mais qui donner aux responsables les informations dont 
+ils ont besoin pour prendre les bonnes décisions concernant les remboursements et les 
+couvertures de soins, pour que ce soit juste pour tout le monde. 
+1.3.1 Étude de l’existant  
+L’analyse de l’existant constitue une étape primordiale de tout projet informatique qui permet 
+l’identification des améliorations possibles. La société SRTB utilise l’application informatique « 
+MyPGI » pour ses services sociaux. Il convient dès lors de déterminer si l’existant répond 
+pleinement aux besoins. 
+ MyPGI  
+ 
+Figure 2: logo My PGI 
+ 
+Cette application est destinées aux agents de services social pour effectuée des différentes 
+tâches : 
+ Médecine de travail 
+ Assurance de groupe maladie  
+ Accidents de travail 
+ Aides sociales. 
+1.3.2  Etude comparative  
+Selon les entreprises publiques tunisiennes concernées, la gestion des services sociaux et de 
+l’assurance groupe maladie peut se présenter sous des formes largement variées. 
+Certaines entreprises, comme la SNCFT (Société Nationale des Transports Ferroviaires), la 
+STEG(Société Tunisienne de l'Électricité et du Gaz) ou encore l’ONP (Office National des 
+Postes), ont mis en place des systèmes informatiques intégrés proches de celui de « MyPGI » qui 
+5 
+ 
+centralisent un certain nombre de services (médecine du travail, assurance maladie, accidents du 
+travail, aides sociales) à des fins de simplification de la gestion administrative. 
+D’autres remettent, quant à elles, clairement les méthodes traditionnelles au goût du jour 
+concernant la gestion qui se fait encore manuellement ou vides fichiers bureautiques (tableurs, 
+dossier papier). Les agents sont donc responsables de la saisie, du suivi, du traitement des 
+dossiers sans aucun support automatique, ce qui alourdit le travail à réaliser tout en augmentant le 
+risque d’erreurs, ainsi que les délais. Or, cette gestion manuelle limite très fortement la capacité 
+d’analyse, la traçabilité des actions et la réactivité aux demandes au détriment de la qualité de 
+service délivrée aux agents. 
+1.3.3 Critique de l’existant  
+Suite à l'analyse de « MyPGI », on peut relever les limites suivantes telles que : 
+ Problèmes d’édition : Absence de l’impression des listes d’informations (liste des actes, 
+des prestataires, des bordereaux d’envois….). 
+ Problèmes de validation des champs : le contrôle d’unicité en temps réel pour des champs 
+comme le numéro de bulletin de soin est absent. 
+ Problèmes liés aux mises à jour de « MyPGI » : Chaque mise à jour semble déparenter 
+des défaillances. 
+ Affichage des erreurs : Les erreurs sont affichées à l’utilisateur uniquement sous forme 
+d’impressions de liste, que celles-ci soient émises par l’agent ou par le serveur. 
+ Il existe une ergonomie et une expérience utilisateur (pour l’agent du bureau social) sous-
+optimales, source d’une satisfaction moindre. Les utilisateurs ne sont pas satisfaits de 
+l’application. 
+1.3.4  Problématique 
+La Société Régionale de Transport de Bizerte (SRTB) propose à ses à ses employés, un régime 
+d’assurance groupe maladie couvrant, pour les adhérents et leurs ayants droit (conjoint et enfants) 
+les frais médicaux. Mais le traitement des bulletins de soins et des bordereaux d’envoi demeure 
+largement manuel au moyen d’outils informatiques peu adaptés. Cet état de fait a pour 
+conséquences une série de problèmes majeurs : 
+• 
+Dans un premier temps : Charge administrative pesante à la charge du personnel 
+administratif que de procéder à l’enregistrement semi-automatique et au suivi des 
+bulletins de soins et des bordereaux. Les risques d’erreurs et la perte de temps sont 
+importants. 
+• 
+Dans un second temps : Manque d’un système unique pour centraliser les données sur les 
+actes médicaux, les remboursements et les prestataires de santé. Les données ne peuvent 
+être suivies et exploitées. 
+• 
+Dans un troisième lieu : Absence d’outils d’analyse et de reporting pour analyser 
+l’évolution des frais médicaux, les comparer entre des périodes, analyser les actes 
+6 
+ 
+médicaux les plus fréquents qui permettent de mieux conduire les négociations avec 
+l’assureur STAR. 
+• 
+Dans un quatrième temps : Difficile accès aux informations, sans interface ergonomique 
+pour une consultation rapide des dossiers en rétro-accès à des informations sur les 
+dossiers des agents et les remboursements. 
+1.3.5  Solution proposé  
+Après un examen approfondi de l'outil à disposition, nous envisageons de concevoir une 
+application desktop  dotée d'une interface facile à utiliser, afin de satisfaire les besoins en matière 
+de services des agents. Le but est d'augmenter la productivité des agents en simplifiant certaines 
+tâches. Effectivement, l'application « MyPGI » n'est plus à la hauteur des attentes et des 
+exigences changeantes des utilisateurs (agents du bureau social). Il est donc nécessaire 
+d'implémenter une nouvelle application pour :  
+ Proposer de nouvelles interfaces de gestion de l’assurance de groupe maladie (remplis 
+sage des bulletins de soins avec des actes médicaux)  
+ Proposer un système d’authentification plus souple en termes de sécurité et 
+d’ergonomique; 
+ Améliorer la partie d’affichage des erreurs; 
+ Offrir une interface conviviale et une expérience utilisateur facilitant les tâches; 
+ Remplacer la page d’accueil vide avec un tableau de bord qui affiche les statistiques 
+générales. 
+ Développer des rapports et des tableaux de bord analytiques pour aider les décideurs à 
+obtenir des indicateurs clés de performance (KPI’s) sur les assurances et la gestion des 
+dossiers médicaux.  
+ Proposer des graphiques interactifs et des prévisions basées sur l’analyse des données 
+pour améliorer le processus de prise de décision. 
+ 
+1.4  Méthodologie adoptée  
+Dans cette section, nous présentons le cadre Méthodologique adopté pour la réalisation de notre 
+projet de fin d’études [2] 
+7 
+ 
+1.4.1  Comparaison entre les différentes approches 
+ 
+Figure 3.Comparaison entre les différentes approches 
+ 
+Après avoir comparé des différentes approches, nous avons opté pour une approche Agile, qui 
+joue un rôle clé dans la gestion de projet. Cette méthode met l’accent sur l’amélioration continue, 
+la flexibilité et l’efficacité, permettant aux équipes de s’adapter rapidement aux retours et aux 
+attentes des utilisateurs. Contrairement aux approches traditionnelles, souvent rigides et centrées 
+sur des contrats prédéfinis, l’Agilité privilégie une relation basée sur l’écoute et la satisfaction des 
+clients, ce qui en fait une solution particulièrement adaptée aux exigences actuelles du 
+développement logiciel. 
+1.4.2 Méthode Agile  
+La méthodologie Agile est une approche de gestion de projet qui consiste à diviser un projet en 
+phases et à mettre l'accent sur la collaboration et l'amélioration continue. Les équipes suivent un 
+cycle planification-exécution-évaluation. 
+Plusieurs méthodologies sont regroupées sous la bannière Agile comme : 
+• Scrum 
+• Kanban 
+• Extreme Programming (XP) 
+• Lean Software Development 
+ • Agile Unified Process 
+Et voici une comparaison entre deux méthodologies agile : 
+8 
+ 
+ 
+Figure 4 : Comparaison entre kanban et scrum 
+ 
+Dans le cadre de notre projet, on va opter pour la méthodologie Scrum afin de gérer les 
+différentes étapes de développement de manière flexible et itérative. 
+1.4.3  Scrum  
+Scrum est un Framework dans lequel divers processus et techniques peuvent être employés. Ce 
+n’est ni un processus, ni une technique, ni une méthode. 
+Le Framework se compose d’équipes de rôles, d’événements, d’artefacts et de règles associés.[2] 
+9 
+ 
+ 
+Figure 5.le processus de Scrum 
+ 
+a. Les caractéristique du modèle Scrum  
+ Méthodes itératives et incrémentales  
+ Rôles bien définis : Scrum Master, Product Owner et équipe de développement 
+ Livrables clés : backlog de produit, backlog de sprint et incrément 
+ Transparence et collaboration 
+ Flexibilité et adaptabilité  
+ Surveillance visuelle  
+ Amélioration continue  
+ Livraison continue et satisfaction du client.  
+b. Rôles Scrum  
+ Une équipe Scrum se compose des rôles suivants : 
+ • Le « Scrum Master » dirige la planification des sprints, les démonstrations de produits, les 
+rétrospectives de sprints et les réunions quotidiennes.  
+• Le « Product Owner » détermine les tâches assignées à l'équipe de développement, est chargé 
+de soumettre les demandes détaillées de nouvelles fonctionnalités et de vérifier que le travail 
+effectué est conforme aux spécifications et aux normes. 
+10 
+ 
+ • L'équipe de développement Scrum ne travaille pas nécessairement de manière transversale, 
+mais rapporte les résultats de chaque sprint au Product Owner. 
+Dans le contexte de notre projet : 
+ 
+Figure 6: Equipe Scrum 
+ 
+1.4.4  Méthodologie Gimsi 
+GIMSI a pour objectif de faciliter la gestion et l'analyse des données au sein des systèmes 
+d'information. Dans les projets BI, il permet de centraliser les informations, d'automatiser les flux 
+de données et de fournir des outils d'analyse avancés. Grâce à ses capacités, GIMSI aide les 
+entreprises à transformer les données brutes en informations exploitables.[3] 
+11 
+ 
+a. Caractéristiques du Gimsi 
+ 
+Figure 7Caractéristiques du Gimsi 
+b. Rôle du Gimsi 
+ 
+Figure 8: Role du Gimsi 
+ 
+ 
+ 
+12 
+ 
+1.5 Architecture de l’application  
+L'application WinDev que j'utilise est construite sur le modèle MVC (Modèle-Vue-Contrôleur). 
+L'interface utilisateur (Vue) offre à l'utilisateur la possibilité d'interagir avec l'application. Le rôle 
+du Contrôleur est de gérer les actions à travers des procédures Windev, alors que le Modèle se 
+réfère à la base de données MySQL dans laquelle les informations sont placées. Cette distinction 
+rend l'entretien et la mise à jour de l'application plus bénéfiques.[4] 
+ 
+Figure 9: Architecture MVC 
+1.6  Conclusion  
+Ce premier chapitre a servi à introduire le projet ainsi que l’organisme d’accueil, tout en 
+analysant l’existant pour justifier la solution proposée. Nous avons également établi la 
+méthodologie choisie pour la gestion du projet. Le chapitre suivant sera dédié à la spécification et 
+à l’analyse des besoins. 
+ 
+13 
+ 
+CHAPITRE 2 : ANALYSE ET 
+SPECIFICATIONS DES BESOINS 
+ 
+2.1 Introduction 
+Ce chapitre vise à définir les besoins du projet, fonctionnel et non fonctionnel. Il présente 
+également la structure du projet, en mettant l'accent sur le Product Backlog et le diagramme des 
+cas d'utilisation. Enfin, il décrit l'organisation en micro services, la planification des versions et la 
+structuration des sprints, garantissant ainsi une gestion agile et efficace du développement.  
+2.2 Identification des besoins  
+Comme pour toutes les étapes d'un processus de conception ou de développement logiciel, la 
+recherche initiale doit être effectuée avec soin.. Le but de cette étape est d'acquérir le contexte du 
+système, tel qu'une ingénierie approfondie des exigences fonctionnelles et non fonctionnelles, 
+ainsi qu'une enquête contextuelle pour faciliter une définition claire et raisonnable des besoins du 
+projet. 
+2.2.1 Identification des besoins fonctionnels 
+Dans un premier lieu, on va présenter les besoins fonctionnels de notre projet : 
+ 
+1. Gestion des entités médicales : 
+o Ajouter / Modifier / Supprimer / Consulter les médecins 
+o Ajouter / Modifier / Supprimer / Consulter les pharmacies 
+o Ajouter / Modifier / Supprimer / Consulter les praticiens 
+2. Gestion des agents : 
+o Lire les informations des agents depuis la base de données existante 
+3. Gestion des bulletins de soins : 
+o Enregistrer un bulletin de soins avec les informations de l’adhérent et du malade 
+o Associer des actes médicaux à un bulletin de soins 
+o Afficher l’historique des bulletins de soins pour un adhérent 
+4. Gestion des bordereaux d’envoi : 
+14 
+ 
+o Créer un bordereau regroupant plusieurs bulletins de soins 
+o Suivre l’état des bordereaux envoyés 
+ 
+5. Analyse et suivi des données : 
+o Générer un tableau de bord dynamique 
+o Filtrer par période, direction et agence 
+o Afficher l’évolution des frais médicaux 
+o Comparer les données entre différentes périodes 
+6. Système d’aide à la décision : 
+o Analyser les actes les plus fréquents et leur coût 
+o Proposer des suggestions pour renégocier les plafonds et les taux de 
+remboursements 
+ 
+2.2.2 Identification des besoins non fonctionnels  
+Après avoir identifié les besoins fonctionnels de notre projet on va montrer les besoins non 
+fonctionnels :  
+ 
+1. Performance : 
+o L’application doit pouvoir traiter un grand volume de données sans ralentissement 
+o Temps de réponse rapide pour les requêtes et affichages 
+2. Sécurité : 
+o Accès restreint selon les rôles des utilisateurs 
+o Chiffrement des données sensibles (ex. informations médicales) 
+o Authentification et gestion des permissions 
+3. Accessibilité : 
+o Interface ergonomique et intuitive 
+o Adaptée aux écrans de différentes tailles (desktop et mobile si Web) 
+4. Fiabilité : 
+15 
+ 
+o Sauvegarde et récupération des données en cas de panne 
+o Disponibilité élevée du système 
+5. Évolutivité : 
+o Facilité d’ajout de nouvelles fonctionnalités sans perturber l’existant 
+o Possibilité d’intégration avec d’autres systèmes (ex. gestion des agents) 
+6. Maintenabilité: 
+o Code propre et bien documenté 
+o Architecture modulaire pour faciliter les mises à jour 
+2.3 Product Backlog 
+Le product backlog est un élément fondamental issu de la méthode agile Scrum, qui repose sur la 
+fragmentation d’un projet en cycles de travail itératifs. Il s’agit d’une liste de fonctionnalités d’un 
+produit à développer, classées grâce à un travail de priorisation. On les appelle aussi items ou 
+user stories 
+Le product backlog est un outil de référence et de communication interne qui montre la direction 
+à suivre. C’est aussi un inventaire flexible qui s’adapte à tous les changements intervenant 
+pendant les sprints. 
+Id 
+User Story 
+Acteur 
+Priorité 
+TA1 
+En tant qu’utilisateur ou responsable services ou 
+administrateur informatique 
+je peux m’authentifier afin d’accéder a 
+l’application de manière sécurisée  
+Tous les acteurs 
+1 
+AI1 
+En tant qu’administrateur informatique, 
+Je peux ajouter un utilisateur afin qu’il puisse 
+accéder à l’application. 
+ 
+Administrateur 
+informatique 
+ 
+1 
+AI2 
+En tant qu’administrateur informatique, 
+je peux gérer les permissions afin d’assurer un 
+bon niveau d’accès pour chaque rôle 
+Administrateur 
+informatique 
+1 
+RS1 
+En tant que responsable services, je peux gérer 
+les actes médicaux afin d’assurer le suivi des 
+prestations médicales 
+Responsable services 
+1 
+RS2 
+En tant que responsable services, je peux créer 
+un bordereau d’envoi afin  de transmettre les 
+documents aux entités concernées. 
+responsable services 
+1 
+RS3 
+En tant que responsable services, je peux éditer 
+un bordereau avant validation afin  de corriger 
+Responsables services 
+1 
+16 
+ 
+ou ajuster les données 
+UR1 
+En tant qu’utilisateur ou responsable services, je 
+peux créer un bulletin de soins afin d’enregistrer 
+les soins réaliser pour un adhèrent 
+Utilisateur /responsable 
+services 
+1 
+UR2 
+En tant qu’utilisateur ou responsable services, je 
+peux gérer les fournisseur médicaux et 
+médecins afin de maintenir une base de données 
+à jour 
+Utilisateur / responsable 
+services 
+1 
+AI3 
+En tant qu’administrateur informatique, je peux 
+modifier un utilisateur afin de mettre à jour ses 
+informations ou rôle 
+Administrateur 
+informatique 
+2 
+AI4 
+En tant qu’administrateur informatique, je peux 
+supprimer un utilisateur afin de restreindre 
+l’accès à l’application 
+Administrateur 
+informatique 
+2 
+UR3 
+En tant qu’utilisateur ou responsable, je peux 
+consulter l’historique des bulletins afin de 
+suivre les soins effectués 
+Utilisateur /responsable 
+services 
+2 
+RS4 
+En tant  que responsable service, je peux 
+visualiser les tableaux de bord afin d’avoir une 
+vue synthétique des données 
+responsable services 
+3 
+RS5 
+En tant que responsable service, je peux 
+visualiser la prédiction des données  
+Responsable service 
+3 
+« Priorité haute =1, moyenne=2, basse =3 » 
+Tableau 2. Backlog produit 
+2.4  Langage de modélisation  
+Dans notre projet nous avons opté pour le langage UML pour la modélisation du système 
+puisqu’il est un langage de modélisation basé sur des graphiques. Il est utilisé dans le 
+développement de logiciels et la conception orientée objet. 
+2.5  Diagramme de cas d’utilisation global du projet  
+Le schéma de cas d'utilisation global présente les fonctionnalités clés de notre projet et les actions 
+réalisables par les utilisateurs. Il offre une compréhension claire et rapide des possibilités offertes 
+par notre produit : 
+17 
+ 
+ 
+Figure 10 : Diagramme de cas d'utilisation global 
+ 
+2.6  Découpage du projet  
+Suite à notre choix méthodologique basé sur Scrum, notre projet est divisé en plusieurs releases, 
+elles mêmes découpés en sprints pour faciliter le suivi et l’évolution du développement. 
+Notre projet peut être découpé en deux releases : release de développement et release de BI: 
+ 
+Figure 11: Découpage du projet 
+ 
+18 
+ 
+2.7  Environnement de travail  
+Dans cette section, nous montrons l’environnement matériel et technique utilisé pour le 
+développement de notre application. 
+2.7.1 Environnement matériel  
+Dans cette section, on va présenter l’ensemble des équipements matériels utilisés dans notre 
+projet : 
+ 
+Machines 
+Système d’exploitation 
+RAM 
+Processeur 
+HUAWEI 
+BOHBWAX9 
+Microsoft Windows 10 
+8,00 Go 
+Intel(R) Core(TM) i3 CPU) 
+LENOVO 82C5 
+Microsoft Windows 11  
+12,00Go 
+Intel(R) Core(TM) i3 CPU) 
+Tableau 3: Description des caractéristiques des machines 
+ 
+2.7.2 Environnement logiciel  
+Pour la création de notre application nous avons utilisés comme logiciels : 
+ 
+ 
+WinDev est un atelier de développement logiciel 
+DevOps complet qui permet la création d'applications 
+Windows ou Linux dans divers secteurs.[5] 
+ 
+ 
+ 
+Power BI est une solution d'analyse de données 
+développée par Microsoft. Il offre la possibilité de 
+concevoir des visualisations de données sur mesure et 
+interactives grâce à une interface intuitive et accessible, 
+permettant aux utilisateurs finaux de réaliser leurs 
+propres rapports et tableaux de bords [6] 
+ 
+ 
+Word est un logiciel de traitement de texte publié 
+par Microsoft [7] 
+ 
+ 
+ 
+MySQL est un système de gestion de bases de données 
+relationnelles (SGBDR) open source utilisé pour stocker 
+19 
+ 
+et gérer les données [8] 
+ 
+ 
+ 
+PhpMyAdmin est un outil de gestion de bases de 
+données MySQL fournissant une interface utilisateur 
+intuitive pour gérer les bases de données sans recourir à 
+des commandes SQL compliquées.[9] 
+ 
+ 
+ 
+ 
+ Draw.io est un outil en ligne gratuit permettant de créer 
+des diagrammes tels que des modèles UML, des 
+organigrammes et des diagrammes d'architecture. Il se 
+distingue par sa facilité d'utilisation, sa compatibilité 
+avec les services Cloud et son utilisation généralisée 
+dans les phases d'analyse et de conception. [10] 
+ 
+ 
+Python est un langage de programmation le plus 
+populaire dans nos jours, notamment dans le domaine de 
+la Data Science et du Machine Learning. 
+ 
+[11] 
+ 
+ 
+Visual 
+Studio 
+(VS) 
+est 
+l'environnement 
+de 
+développement intégré (IDE) de Microsoft permettant 
+de créer des applications dans plusieurs langages de 
+programmation pour Windows, Web, Mobile et 
+Cloud.[12] 
+ 
+ 
+StarUML est un outil de modélisation orienté génie 
+logiciel, compatible avec les systèmes d’exploitation 
+Windows, Linux et macOS, il prend en charge la 
+modélisation UML et offre une solution multiplateforme 
+pour la conception de logiciels.[13] 
+ 
+Tableau 4: Environnement logiciel 
+ 
+ 
+ 
+20 
+ 
+2.8  Conclusion  
+Dans ce chapitre nous avons faire une analyse approfondie des besoins fonctionnels et non 
+fonctionnels du projet, ainsi que la construction du Backlog produit. 
+Nous avons ensuite présenté les outils de modélisations et pour mieux comprendre le système 
+nous avons construit le diagramme de cas d’utilisation globale.   
+L’analyse et la spécification des besoins à ce stade nous assurent de fonder solidement le projet 
+sur des bases communes. La bonne compréhension des attentes et des contraintes, ainsi que la 
+planification qui en découle, favorisent l’organisation des étapes de développement à venir. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+21 
+ 
+CHAPITRE 3 : ÉTUDE ET RÉALISATION DU 
+RELEASE DE DEVELOPPEMENT 
+ 
+3.1 Introduction  
+Dans cette section, nous allons détaillé la première release de notre projet qui englobe les sprints 
+1, 2, 3 et 4 commençant par l’installation et la configuration d’un serveur NAS qui est un élément 
+crucial pour la centralisation du stockage et la sauvegarde des informations du projet  
+Chaque fonctionnalité sera présentée à travers les différentes étapes du cycle scrum dés la 
+spécification fonctionnelle jusqu’à la conception et l’implémentation en mettant en avant les cas 
+d’utilisations spécifiques traités durant cette phase. 
+3.2 Installation et configuration du serveur NAS  
+On a installez un serveur NAS (Network Attached Storage) pour répondre aux besoins du 
+projet en matière de stockage sécurisé, de partage de fichiers et de sauvegarde de données. 
+ Pourquoi utiliser NAS ?  
+ Centraliser les ressources du projet (documents, livrables, scripts, sauvegardes).  
+ Facilite l'accès collaboratif pour les membres de l'équipe.  
+ Assurez la sauvegarde automatique et la sécurité des fichiers.  
+ Fournit des solutions de déploiement intermédiaires pour les livrables d'application. 
+ 
+Figure 12:Serveur NAS 
+Nous avons utilisé OpenMediaVault comme un système d’exploitation pour NAS. Il nous 
+permet de : 
+22 
+ 
+ voir et gérer les disques 
+ créer des partages de réseaux 
+ installer des services comme Docker 
+ Fournir une interface web intuitive 
+Ensuite, sur un Docker installé sur le NAS. Ce qui signifie que nous allons exécuter MySQL et 
+phpMyAdmin dans des conteneurs juste pour que chaque service soit isolé. C’est plus propre et 
+plus facile à maintenir. 
+ Portainer.io : 
+Pour éviter de tout faire à partir d’une ligne de commande, nous avons également utilisé 
+Portainer.io. C’est une interface graphique qui vous permet de gérer tous vos conteneurs sans 
+effort. Par exemple, nous pouvons vérifier quels services sont en cours d’exécution, voir les 
+volumes, les journaux, etc. C’était super utile de garder un œil sur les choses sans tout perdre. 
+ 
+Figure 13:Portainer.io 
+ Base de données MySQL : 
+Nous avons créé un conteneur avec MySQL, et nous avons connecté un volume docker pour 
+s’assurer que ses données seraient sur le NAS et non le serveur local si nous redémarrions le 
+conteneur. Du coup, nos données ne disparaissaient pas. 
+ PhpMyAdmin 
+Nous utilisons phpMyAdmin pour gérer notre base de données. 
+Nous n’avons donc pas besoin de taper des commandes SQL à la main, nous avons installé 
+PhpMyAdmin dans un autre conteneur. C’est un outil très pratique : vous pouvez accéder à la 
+base de données via le navigateur, voir les tableaux, modifier les données, exécuter des requêtes. 
+ 
+23 
+ 
+ 
+Figure 14:Serveur NAS 
+3.3 Conception du diagramme de classe : 
+Le diagramme de classe illustre la structure statique du système en représentant les différentes 
+classes constituant l’application, ainsi que leurs attributs, méthodes et relations. Il permet de 
+visualiser les entités centrales traitées et les relations qui les unissent, tels que l’héritage, 
+l’association ou la composition.  
+Ce diagramme facilite la compréhension des données traitées, contribue à la création de la base 
+de données et offre une orientation durant la mise en œuvre. Il reflète la façon dont les éléments 
+interagissent et coopèrent pour  satisfaire les exigences fonctionnels de l’application. 
+ 
+Figure 15 : Diagramme de classe 
+ 
+ 
+24 
+ 
+3.4   Sprint 1 : Authentification et gestion des utilisateurs  
+L'objectif de ce sprint est d'implémenter l’authentification et  le module de gestion des 
+utilisateurs, qui autorisera l'administrateur informatique à ajouter, modifier ou supprimer des 
+utilisateurs, ainsi qu'à contrôler leurs accès et permissions.  
+Pour répondre à cette exigence, nous avons choisi d’utiliser une base de données distante pour 
+stocker les informations d’authentification. La base de données doit être facilement accessible 
+aux applications, rapide, sécurisée et facile à intégrer dans l’environnement de développement 
+sous WinDev. C’est dans ce contexte que nous utilisons le client/serveur HFSQL. 
+ Raison de choisir HFSQL : 
+ Comptabilité native avec WinDev : HFSQL est directement intégré et optimiser pour les 
+applications développées avec WinDev, simplifiant le développement, la connectivité et 
+la manipulation des données. 
+ Sécurité : le serveur HFSQL vous permet de sécuriser les connexions et de gérer les 
+droits d’accès des utilisateurs. 
+ Gratuité : le serveur HFSQL est gratuit, ce qui représente un avantage économique 
+important pour notre projet. 
+ 
+Figure 16: Connexion au serveur HFSQL 
+ 
+Figure 17: Centre de contrôle HFSQL 
+25 
+ 
+3.4.1 Analyse et conception 
+Pour expliquer le premier sprint de notre application nous avons créée un diagramme de cas 
+d’utilisation : 
+ 
+Figure 18: Diagramme d'authentification et gestion des utilisateurs 
+ 
+ Description textuelle du cas « S’authentifier » : 
+Dans cette partie on va donner une description textuelle, puis en va afficher le diagramme de 
+séquence de ce cas :  
+Cas d’utilisation 
+S’authentifier 
+Acteur  
+Tous les acteurs 
+Pré condition  
+IL doit accéder a l’interface de connexion et 
+avoir un identifiant et un mot de passe 
+Post condition  
+IL est connecté à l’application ou un message 
+d’erreur est affiché si l’authentification échoue 
+scenario nominal  
+-IL saisit ses identifiants 
+-L’interface envoi les identifiants au contrôleur 
+-Le contrôleur vérifie les champs ne sont pas 
+vides . 
+-Si les champs sont valides, il vérifie les 
+identifiants auprès du serveur HFSQL  
+-Si les identifiants sont correctes, l’interface 
+affiche l’accueil  
+Scenario alternative  
+-Si l’un des champs vides, le contrôleur affiche 
+26 
+ 
+un message « champs obligatoires » 
+-Si les identifiants sont incorrectes, un message 
+d’erreur  
+Tableau 5: Description textuelle du cas d'utilisation "S’authentifier" 
+ Diagramme de séquence de cas d’utilisation « s’authentifier » : 
+Pour bien comprendre le processus d’authentification de notre application, on a choisi de créer un 
+diagramme de cas d’utilisation afin d’illustrer clairement les étapes clés de cette phase 
+importante : 
+ 
+Figure 19: Diagramme de séquence de cas d'utilisation "S'authentifier" 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+27 
+ 
+ Description textuelle du cas « ajouter utilisateur » : 
+Dans cette partie on va donner une description textuelle, puis en va afficher le diagramme de 
+séquence de ce cas :  
+Cas d’utilisation 
+Ajouter utilisateur 
+Acteur  
+Administrateur informatique 
+Pré condition  
+L’administrateur informatique doit 
+s’authentifier et il dispose des droits d’accès 
+nécessaire pour gérer les utilisateurs   
+Post condition  
+Un nouvel utilisateur est créé et enregistrer 
+dans la base et peux s’authentifier au futur 
+scenario nominal  
+-l’administrateur doit s’authentifier et accède à 
+l’interface de gestion des utilisateurs 
+-il clique sur « ajouter un utilisateur »  
+-le système affiche un formulaire de création 
+d’utilisateur 
+-l’administrateur saisit les informations 
+nécessaire (login, mot de passe, rôle,…) 
+-Le système vérifie que les champs sont 
+correctement remplis et que le nom 
+d'utilisateur n'existe pas déjà.-Le système 
+enregistre les informations dans la base 
+HFSQL. 
+Scenario alternative  
+- Nom d’utilisateur existe déjà 
+- Champs obligatoire non rempli 
+- Erreur de connexion au serveur HFSQL  
+ 
+ Diagramme de cas séquence de cas d’utilisation «ajouter un utilisateur »  
+Afin de représenter le déroulement des opérations lors de l’ajout d’un nouvel utilisateur 
+dans le système, nous avons réalisé le diagramme de séquence suivant. Celui-ci détaille 
+les différentes étapes exécutées depuis la demande d’ajout jusqu’à la confirmation de 
+l’enregistrement. 
+ 
+28 
+ 
+ 
+Figure 20: Diagramme de séquence de cas d'utilisation "ajouter un utilisateur" 
+ 
+3.4.2 Visualisation du sprint 1  
+Dans le cadre du Sprint 1, nous avons conçu et partiellement implémenté plusieurs interfaces 
+d'application. Les captures d'écran suivantes montrent les pages principales de cette étape de 
+développement, illustrant la fonctionnalité et la progression visuelle du projet. 
+ Page d’authentification : 
+Pour accéder aux fonctionnalités avancées de notre application, chaque utilisateur de 
+l’application doit s’authentifier via une interface. Chaque utilisateur possède un login et mot de 
+passe personnel selon son profil  
+La figure ci-dessous présente la page d’authentification 
+29 
+ 
+ 
+Figure 21:Page d’authentification 
+ 
+ Page d’accueil du compte administrateur informatique : 
+L’administrateur informatique permet de configurer le groupware (gestion des utilisateurs et des 
+accès) ou de quitter l’application. 
+La figure ci-dessous illustre l’interface d’accueil du compte administrateur informatique 
+ 
+Figure20 : Compte administrateur informatique 
+ 
+ 
+ 
+30 
+ 
+ Page de gestion des utilisateurs et des accès : 
+L’administrateur informatique permet de gérer les utilisateurs (ajouter, modifier, supprimer et 
+consulter) et gérer les accès de chaque utilisateur via cette interface. La figure ci-dessous illustre 
+la page de gestion des utilisateurs.  
+ 
+Figure 22: Gestion des utilisateurs 
+3.5   Sprint 2 : gestion des actes médicaux et des prestataires 
+Dans ce sprint  on va mettre en place le module de gestion des actes médicaux et des prestataires. 
+Ce module permettra au responsable service de définir, modifier ou supprimer des actes 
+médicaux ainsi de gérer  les informations des fournisseurs médicaux (pharmaciens et prestataires)  
+et médecins. 
+3.5.1 Analyse et conception : 
+Pour une bonne compréhension du deuxième sprint, nous avons illustré des diagrammes de cas 
+d’utilisation, de séquences et des descriptions textuelles des cas d’utilisation comme suit : 
+ Diagramme de cas d’utilisation  
+Pour bien comprendre le deuxième sprint nous avons créée un diagramme de cas d’utilisation 
+globale comme illustré dans la figure : 
+31 
+ 
+ 
+Figure 23:  Diagramme de cas d'utilisation globale du sprint 2 
+ 
+ Description textuelle de cas d’utilisation « supprimer un acte »: 
+Cas d’utilisation 
+Supprimer un acte 
+Acteur  
+Responsable services 
+Pré condition  
+Le responsable service doit s’authentifier et il dispose des droits d’accès 
+nécessaire pour supprimer un acte    
+Post condition  
+-L’acte médicale est supprimé, il disparait de la base de données et n’est 
+plus accessible par les  utilisateurs 
+-L’acte médicale est utilisé dans d’autre enregistrements (ex : bulletins 
+de soins), sa suppression est empêchée et un message d’erreur est 
+affiché 
+Scenario nominal  
+-le responsable service  doit s’authentifier et accède à l’interface de 
+gestion des actes médicaux 
+-il sélectionne l’acte médical désiré 
+-il cherche l’acte a supprimé 
+-Le système vérifie que l’acte existe dans la liste des actes médicaux 
+-Le système vérifie que l’acte n’a pas déjà utilisé 
+- Le système supprime l’acte de la base MySQL 
+32 
+ 
+-Le système affiche « Acte supprimé avec succès 
+-le système affiche une confirmation de suppression 
+ 
+Scenario alternative  
+-Acte médicale n’existe pas  
+-Acte médicale déjà été utilisé 
+-Erreur de connexion au serveur MySQL 
+Tableau 6:  Description textuelle de cas d'utilisation « supprimer un acte médical » 
+ 
+ Diagramme de séquence de cas d’utilisation « supprimer une acte médicaux » : 
+Le diagramme de séquence ci-dessous dépeint les diverses phases du processus de 
+suppression d'un acte médical dans le système, allant de la sélection de l'acte ciblé à la 
+validation de son effacement : 
+ 
+Figure 24:  Diagramme de séquence de cas d'utilisation "supprimer un acte médical" 
+ 
+ 
+ 
+33 
+ 
+ Description textuelle de cas d’utilisation « modifier un prestataire » : 
+Cas d’utilisation 
+Modifier un prestataire 
+Acteur  
+Utilisateur 
+Pré condition  
+L’utilisateur  doit s’authentifier et il dispose des droits d’accès nécessaire 
+pour gérer les prestataires 
+Post condition  
+Le prestataire sélectionné a été modifié dans la base de données 
+Scenario nominal  -l’utilisateur ou le responsable service doivent s’authentifier et accèdent à 
+l’interface de gestion des prestataires   
+-ils sélectionnent le prestataire qu’il souhaite le mettre à jour  
+-ils cliquent sur « modifier » 
+-le système affiche un formulaire contient les informations actuelle du 
+prestataire 
+-l’utilisateur ou les responsable service mettent à jour les informations 
+nécessaire 
+-Le système vérifie que les champs sont correctement remplis 
+- Le système enregistre les modifications dans  la base MySQL 
+ 
+Scenario 
+alternative  
+-prestataire n’existe pas   
+-Erreur de connexion au serveur MySQL 
+Tableau 7:  description textuelle du cas d'utilisation "modifier un prestataire" 
+ 
+ Diagramme de séquence de cas d’utilisation  « modifier un prestataire » : 
+Ce diagramme de séquence illustre le processus de mise à jour des informations d'un prestataire, 
+allant de la sélection d’un prestataire jusqu'à l'actualisation effective de ses données dans le 
+système : 
+34 
+ 
+ 
+Figure 25:Diagramme de séquence de cas d'utilisation "modifier un prestataire" 
+3.5.2 Visualisation du sprint 2 : 
+Les captures d’écran suivantes illustrent les pages développées dans cette phase, ainsi que 
+l’avancement fonctionnel et visuel du projet : 
+35 
+ 
+ 
+Figure 26: Gestion des actes medicaux 
+ 
+Figure 27: Gestion des prestataires(cas de modification) 
+ 
+ 
+ 
+36 
+ 
+3.6   Sprint 3 : Gestion des bordereaux d’envois 
+L’objectif de ce sprint est d’implémenter le module de gestion des bordereaux d’envois. Ce 
+module permet de gérer un bordereau d’envois ainsi que clôturer un  bordereau d’envois. 
+3.6.1 Analyse et conception  
+Dans cette phase on va expliquer le sprint 3 par un diagramme de cas d’utilisation globale et créer 
+un diagramme de séquence d’un seul cas d’utilisation avec sa description textuelle 
+ Diagramme de cas d’utilisation : 
+Figure28:Diagramme de cas d'utilisation globale de sprint 3 
+ 
+ Description textuelle : 
+Cas d’utilisation 
+Créer un bordereau d’envoi 
+Acteur  
+Responsable service 
+Pré condition  
+Le responsable service doit s’authentifier et il dispose des droits d’accès 
+nécessaire pour gérer les prestataires 
+Post condition  
+Le bordereau d’envoi est créé et enregistré dans la base de données 
+MySQL 
+37 
+ 
+Scenario nominal  
+-Le responsable service doit s’authentifier et accède à l’interface de 
+gestion des bordereaux d’envoi   
+-Le système affiche un formulaire de création contenant les champs 
+nécessaires   
+-Le responsable remplit les informations requises 
+-le système vérifie que tous les champs sont correctement remplis 
+-Le système enregistre le bordereau d’envoi dans la base de données 
+MySQL 
+-Un message de confirmation est affiché 
+ 
+Scenario alternative  
+-champ obligatoire non remplis 
+-Erreur de connexion au serveur MySQL 
+Tableau 8: Description textuelle de cas d'utilisation créer un bordereau 
+ 
+ Diagramme de séquence de cas d’utilisation « créer un bordereau d’envoi » : 
+Le diagramme de séquence suivant montre les différentes étapes du processus de création d’un 
+bordereau d’envoi, depuis la saisie des informations nécessaires jusqu’à la validation et 
+l’enregistrement du bordereau d’envoi dans le système : 
+ 
+Figure 29:Diagramme de séquence de cas d'utilisation « créer un bordereau » 
+38 
+ 
+3.6.2  Visualisation du sprint 3 : 
+Cette figure montre la liste des bordereaux d’envois enregistrés avec les boutons disponibles : 
+ 
+Figure 30: Bordereau d'envois 
+Cette figure illustre le cas d’utilisation de création d’un nouveau bordereau d’envois : 
+ 
+Figure 31: Ajouter un borderau 
+ 
+39 
+ 
+3.7  Sprint 4: gestion des bulletins de soins 
+L’objectif de ce sprint est d’implanter le module de gestion des bulletins de soins qui permet de 
+gérer un bulletin de soins. 
+3.7.1 Analyse et conception  
+Dans cette partie on va élaborer un diagramme de cas d’utilisation expliquant ce sprint, 
+Un diagramme de séquence d’un cas d’utilisation et son description textuelle  
+ Diagramme de cas d’utilisation : (L’acteur peut être un responsable ou utilisateur) 
+ 
+Figure 32: Diagramme de cas d'utilisation du sprint 4 
+ 
+ Description textuelle : 
+Cas d’utilisation 
+Consulter l’historique des bulletins de soins 
+Acteur  
+Responsable service/Utilisateur 
+Pré condition  
+Le responsable service ou l’utilisateur doit s’authentifier et il dispose des 
+droits d’accès nécessaire pour consulter les bulletins de soins 
+Post condition  
+Le responsable service / utilisateur a visualisé l’historique des de bulletin de 
+soin sélectionné  
+40 
+ 
+Scenario nominal  -Le responsable service / utilisateur doit s’authentifier et accède à l’interface 
+de gestion de bulletins de soins 
+-Le système affiche un formulaire de création contenant les champs 
+nécessaires   
+-Le responsable remplit les informations requises 
+-le système vérifie que tous les champs sont correctement remplis 
+-Le système enregistre le bordereau d’envoi dans la base de données 
+MySQL 
+-Un message de confirmation est affiché 
+Scenario 
+alternative  
+-champ obligatoire non remplis   
+-Erreur de connexion au serveur MySQL 
+Tableau 9: Description textuelle de cas d'utilisation « consulter l'historique des bulletins de 
+soins » 
+ 
+ Diagramme de séquence « consulter historique bulletins de soins »  
+ 
+Figure 33: Diagramme de séquence de cas d'utilisation "consulter l'historique des 
+bulletins" 
+ 
+41 
+ 
+3.7.2 Visualisation du sprint 4  
+Ces deux illustrations montrent les interfaces de notre dernier sprint :  
+ 
+Figure 34: Bulletins de soins 
+ 
+Figure 35: Consulter l’historique des bulletins 
+3.8  La phase de déploiement : 
+La phase de déploiement a pour objectif de rendre l’application opérationnelle dans 
+l’environnement utilisateur final. Nous avons utilisé WinDev pour cette étape, en raison de ses 
+fonctionnalités intégrées permettant de générer rapidement un exécutable ainsi qu’un programme 
+d’installation automatisé. Cet outil facilite la configuration des paramètres nécessaires, 
+notamment la connexion à la base de données, et assure une installation fiable sur les postes 
+clients. Le déploiement réalisé garantit ainsi la disponibilité et la stabilité de l’application en 
+conditions réelles. 
+42 
+ 
+ 
+Figure 36: Phase de déploiement 
+ 
+3.9  Conclusion : 
+Ce chapitre illustre le processus de développement  de l'application en utilisant des diagrammes 
+de cas d'utilisation, des diagrammes de séquence, ainsi que des descriptions textuelles détaillées 
+pour chaque cas d'utilisation. Chaque sprint a été représenté, mettant en évidence les 
+fonctionnalités implémentées. Les captures d’écran offrent un aperçu des interfaces, attestant de 
+la réalisation adéquate des objectifs de chaque sprint et de l'incorporation des fonctionnalités. 
+ 
+ 
+ 
+43 
+ 
+CHAPITRE 4 : ÉTUDE ET RÉALISATION DU 
+REALESE BI 
+4.1  Introduction  
+Dans ce chapitre, nous allons explorer la release 2 en détail, dédié à la mise en œuvre de la partie 
+business intelligence (BI). L’objectif principal de cette phase est de concevoir des tableaux de 
+bord interactifs qui fournissent des visualisations de données claires et pertinentes. 
+En premier lieu, nous allons présenter un cas d’utilisation globale puis passerons en détails les 
+différentes phases de conception et de mise en œuvre, en suivants la méthodologie adapté 
+(Scrum). 
+ 
+4.2  Théorie et enjeux de BI  
+Dans cette partie on va parler de la théorie de business intelligence et de ces enjeux  
+4 .2.1  la chaine décisionnelle  
+La chaine décisionnelle correspond au processus de traitement de l’information. Elle permet de 
+transformer les données collectées en données pouvant être exploitées pour la prise de décision. 
+1. La collecte des données : cette étape consiste à collecter les données de différentes 
+sources de l’entreprise. On peut dire que ces  données représentent la matière première du 
+système décisionnel.   
+2. Ensuite, la deuxième étape est la transformation et le stockage des données. Durant cette 
+phase le processus ETL est mis en place (Extract, Transform, Load).il permet l’extraction 
+des données hétérogènes, les normaliser et les rendre cohérentes et enfin de les charger 
+dans un entrepôt de données (Datawarehouse) ou datamart. 
+3. La troisième étape est l’analyse et la visualisation. Utilisez des outils BI tels que power BI 
+et d’autres outils pour explorer, analyser et visualiser des données sous forme de tableaux 
+de bord, de rapport ou de graphiques interactifs. Cela nous permet d’identifier les 
+indicateurs clés de performances (KPI). 
+4. Et on va finir par la prise de décision. Les analyses obtenues permettent de prendre des 
+décisions stratégiques ou opérationnelles basées sur des données fiables et à jour. 
+ 
+ 
+ 
+44 
+ 
+4.2.2  Architecture d’un système décisionnelle  
+Un système d’information décisionnelle se compose de plusieurs étapes : 
+1. La collecte de données : permet la récupération des données de différentes sources (Bases 
+de données interne comme ERP, CRM, applications métier, Bases de données externes 
+comme fichiers CSV, sources en lignes, …) 
+2. Le processus ETL (Extraction, Transformation, Chargement) : permet d’extraire les 
+données de différentes sources, les nettoyer, normaliser et les rendre exploitables et 
+finalement les insérer dans un entrepôt de données 
+3.  Un entrepôt de données : c’est une base de données centralisée qui stocke des données 
+prêtes à être analysées 
+4. Restitution : Présentation de données sous forme de rapports, de tableaux de bord, de 
+graphiques.[14] 
+ 
+Figure 37: Architecture d'un système décisionnelle 
+ 
+4.2.3 Modélisation multidimensionnelle  
+Un schéma dimensionnel est composé de : 
+ Table de fait : stocke les mesures et les clés de performances à analyser  
+ Table de dimension : une table qui conserve les données descriptives permettant de 
+donner un contexte aux mesures présentés dans la table de fait  
+Il existe plusieurs types de modèle dimensionnel : 
+ Modèle en étoile : Schéma où la table centrale de fait est entourée de tables de dimension 
+qui y sont directement liées 
+ Modèle en flocon de neige : Extension du schéma en étoile qui normalise les tables de 
+dimensions, les segmentant en sous-tables  
+45 
+ 
+ Modèle en constellation : Extension du modèle en étoile où plusieurs tables de faits 
+utilisent les mêmes tables de dimensions 
+4.3  Sprint 5 : Collecte des données et identifications des clés de performance  
+a. Collecte des données 
+Les données utilisées dans ce projet BI étaient déjà disponibles dans une base de données 
+MySQL, alimentée par des fichiers CSV et TXT. La base de données MySQL est le point de 
+départ de l'analyse et de la modélisation des données. 
+A partir de ces données, plusieurs indicateurs clés de performance (KPI’s) ont été identifiées pour 
+orienter l’analyse 
+b. Identifications des clés de performances  
+KPI 
+Explication 
+Utilité 
+Total remboursé par la STAR Montant total pris en charge 
+par l’assurance 
+Estimer le remboursement 
+global 
+Reste à charge 
+Différence entre le coût total 
+et le remboursement 
+Mesurer ce que paie 
+l’adhérent 
+Évolution des frais médicaux 
+dans le temps 
+Suivi mensuel ou annuel des 
+dépenses 
+Identifier les périodes de 
+hausse 
+Répartition des frais par 
+agence 
+Comparaison par agences 
+Comparer les zones 
+géographiques 
+Nombre d’actes médicaux 
+par type 
+Répartition par catégorie 
+Identifier les types les plus 
+fréquents 
+Top 10 des actes les plus 
+fréquents 
+Actes les plus utilisées 
+Analyser les besoins des 
+adhérents 
+Top 10 des actes les plus 
+coûteux 
+Actes ayant le coût total le 
+plus élevé 
+Identifier les principales 
+sources de dépenses 
+Actes à négocier 
+Actes à forte fréquence et coût 
+élevé 
+Cibler les négociations avec 
+l’assurance (STAR) 
+ 
+Tableau 10:Identifications des clés de performances (KPI’s) 
+4.4  Sprint 6 : Modélisation dimensionnelle et processus ETL 
+a. Modélisation dimensionnelle  
+Dans cette partie on va monter les dimensions, la table de fait et le modèle de notre entrepôt de 
+données :  
+ 
+Identification des tables de dimensions  
+Le tableau suivant montre les dimensions de notre entrepôt de données : 
+46 
+ 
+ 
+ 
+Nom de 
+dimension 
+Attributs 
+Description 
+Dim_date 
+Id_date, jour, mois, annee 
+Utile pour l’analyse 
+par période 
+Dim_actes 
+cod_actes, lib_actes, mnt_acte, pla_actes, per_actes 
+Contient les types 
+d’actes médicaux 
+Dim_agents 
+asc_agent,mat_agent,nom_agent,pre_agent,dna_agent, 
+cns_agent,cod_agence,fon_agent,etc_agent,ddv_agent, 
+dpv_agent,cod_dir,tau_horaire,pcj_agent,cin_agent 
+Informations 
+personnelles et 
+administratives des 
+agents. 
+Dim_agences 
+cod_agence,lib_agence,res_agence,tel_agence 
+Detail des agences 
+Dim_medecins 
+cod_medecin, rai_medecin, lib_medecin 
+Details  des médecins 
+Dim_pharmaci
+ens 
+cod_pharmacin, rai_pharmacien, vil_pharmacien, 
+cnv_pharmacien 
+Détails des pharmacies 
+Dim_praticiens 
+cod_praticien, rai_praticien, vil_praticien, typ_praticien 
+Détails des praticiens 
+Dim_directions cod_dir, lib_dir 
+Détails des directions 
+Tableau 11 : Identification des tables de dimensions 
+ 
+Identification de la table des faits : « facts_soins_srtb »  
+Ce tableau illustre notre table de faits : 
+Fait 
+Attributs 
+Description 
+Fact_soins_srtb 
+id_fact, id_medecin, id_praticien, 
+id_pharmacien, 
+id_acte,id_agence,id_agent,id_direction, 
+id_date,dat_act_soins,montant_act, 
+montant_rembourse, montant_reste, 
+nbr_actes 
+Enregistrer les actions de 
+soins réalisées, ainsi que 
+les montants associés et 
+les liens vers les 
+dimensions analytiques 
+Tableau 12:Identification de la table des faits 
+ 
+ 
+ 
+ 
+ 
+ 
+47 
+ 
+ 
+ 
+Conceptions physique de modèle : 
+La figure montre notre modèle en étoile : 
+ 
+ 
+Figure 38:Modéle de l’entrepôt de données 
+b. Le processus ETL  
+Avant de démarrer le processus ETL, des bibliothèques Python doivent être importé pour 
+permettre la connectivité aux bases de données, l’extraction, la manipulation et le chargement des 
+données. Ces bibliothèques aident également à effectuer des requêtes SQL et à traiter des 
+données.   
+Ce tableau présente les principales bibliothèques utilisées dans notre projet :  
+ 
+Pandas 
+Manipuler, nettoyer et transformer les données sous forme de DataFrame 
+Sqlalchemy 
+Permet la création des moteurs de connexions entre MySQL et 
+PostreSQL 
+Mysql.connector 
+Connexion directe à une base de données Mysql 
+Psycopg2 
+Connexion directe à une base de données PostgreSQL 
+datetime 
+Travailler avec les dates et heures (conversion en format date) 
+Tableau 13: les bibliothéques utilisés 
+ 
+48 
+ 
+ 
+Connexion aux bases de données  
+La phase initiale consiste à établir une connexion avec les bases de données sources MySQL et la 
+base de données cible PostgreSQL : 
+ 
+Figure 39: Connexion 
+ 
+Extraction des données depuis MySQL  
+Apres que la connexion est établie, les données sont extraites depuis les deux bases MySQL 
+(App_Base_Ass_Groupe et Bases_Golobales_SRTB). Voici le script qui crée cette étape :  
+ 
+Figure 40: Extraction 
+ 
+ 
+Transformation des données  
+La phase de transformation consiste à nettoyer, standardiser et structurer les données 
+extraites, notamment en uniformisant les noms de colonnes, en supprimant les doublons, en 
+filtrant les colonnes utiles, entre autres opérations. 
+Compte tenu de la longueur du code, seul une partie représentative est présentée ci-dessous 
+pour illustrer la logique de traitement appliquée : 
+49 
+ 
+ 
+Figure 41: Transformation des données 
+ 
+ 
+Chargement des données dans PostgreSQL  
+La dernière étape du processus ETL consiste à charger les données transformées dans les 
+dimensions et la table de fait dans la base PostgreSQL : 
+ 
+ 
+Figure 42:  Chargement des dimensions 
+Cette figure représente une partie code de chargement de la table de fait (fact_soins_srtb) :  
+ 
+Figure 43: Chargement de table de fait 
+ 
+ 
+ 
+50 
+ 
+4.5  Sprint 7 : Conception des tableaux de bords BI  
+Cette phase ou la phase de restitution représente la dernière étape du processus de BI. 
+Son but est de fournir des données transformés et centralisées dans le datawarehouse sous la 
+forme de rapports ou de tableaux de bord qui sont accessible et clair pour les utilisateurs finaux. 
+Au cours de cette étape, les indicateurs clés de performances (KPI’s) valorisé à travers des 
+visualisations graphiques, rendant l’analyse, le suivi des opérations et la prise de décision plus 
+aisés. 
+a. Connexion à l’entrepôt de données : 
+Dans cette phase, on va se connecter à notre base de données PostgreSQL à partir de notre host 
+avec l’option « Importer » pour récupérer les données de notre datawarehouse directement.  
+Ensuite, on va sélectionnée notre table de fait « fact_soins_srtb » et nos dimensions comme 
+présenté dans les figures suivantes : 
+ 
+Figure 44: Connexion avec PostgreSQL 
+ 
+ 
+ 
+51 
+ 
+b. Création des Dashboard : 
+Cette phase se traduit par la création de plusieurs tableaux de bord sous Power BI, organisés par 
+thématique (exp : remboursement, actes médicaux …), permettant aux utilisateurs d’avoir une 
+vue globales et détaillée des informations nécessaires.  
+1) La première page de notre tableau de bord donne une vision d’ensemble sur les 
+remboursements médicaux pris en charge par la STAR. 
+ Total remboursé par la STAR : Montant total pris en charge par l'assurance. 
+ Reste à charge : Différence entre les frais engagés et le remboursement. 
+ Total des actes médicaux  
+ Total pharmacie  
+ Vue comparatif entre le montant remboursé et le reste à charge 
+ Évolution des frais médicaux : Suivi temporel (par mois/trimestre/année) pour identifier 
+les pics de dépenses. 
+Figure 45: Vue d'ensemble des soins "SRTB" 
+ 
+ 
+ 
+52 
+ 
+2) La deuxième page nous permet de faire une analyse comparative régionale, utile pour 
+optimiser la gestion des ressources, et détecter des variations par agence et par direction 
+dans la consommation médicale. 
+ Nombre de bulletins de soins par agence : Activité opérationnelle par agence 
+ Nombre de bulletins de soins par direction : Activité opérationnelle par cod_dir 
+ Total des frais médicaux par agence : Volume des dépenses par cod_agence. 
+ Taux de remboursement par agence : un pourcentage de chaque remboursement par 
+agence  
+ 
+Figure 46: Activité & Répartition par Agence , direction et Type d’Acte "SRTB" 
+ 
+3) La dernière page sert à la prise de décision stratégique : cibler les actes pour lesquels des 
+mesures de régulation peuvent être mises en place (négociation tarifaire, conventions, 
+contrôle). 
+ Top 10 des actes les plus fréquents : Basé sur le volume d’utilisation. 
+ Top 10 des actes les plus coûteux : En fonction du montant total remboursé. 
+ Nombre d’actes médicaux par type: Pour observer les actes selon chaque type d’acte 
+(comme pharmacie, consultation généraliste, consultation spécialiste,…) 
+ 
+53 
+ 
+ 
+Figure 47: Top Actes Médicaux : Fréquentation & Coût Global 
+4.6  Sprint 8 : Analyse prédictive 
+Ce sprint vise à développer un modèle prédictif pour estimer les coûts des actes médicaux 
+(mnt_actes) en 2025, à partir de données historiques extraites de la base PostgreSQL 
+SRTB_ASSURANCE. Une interface graphique a également été développée avec Tkinter pour 
+permettre la visualisation des résultats. 
+4.6.1 Modes d'apprentissage 
+ 
+Apprentissage supervisé : Fait appel à des données annotées (par exemple, régression 
+pour estimer des coûts). 
+ 
+Apprentissage Non Supervisé : Étude des données sans étiquettes (par exemple, 
+regroupement). 
+ 
+Apprentissage par renforcement : Apprentissage basé sur des récompenses (par 
+exemple, optimisation dynamique). 
+ 
+Apprentissage Semi-supervisé : Combinaison de données étiquetées et non étiquetées. 
+Pour notre projet, l’apprentissage supervisé a été retenu, avec des modèles de régression. 
+ 
+54 
+ 
+4.6.2  Processus d’analyse  prédictive 
+Le processus d’analyse prédictive combine l’extraction, le traitement et la modélisation des 
+données historiques afin de construire un modèle prédictif fiable, intégrant des outils d’analyse 
+statistique et de visualisation pour une interprétation optimale des résultats. 
+ Bibliothèques utilisés : 
+Pandas/NumPy 
+Manipulation et calculs. 
+Scikit-learn 
+Modèles, métriques, validation. 
+XGBoost 
+Modèle optimisé 
+SQLAlchemy 
+Connexion PostgreSQL. 
+Matplotlib/Tkinter Graphiques et interface 
+Tableau 14: Bibliothéque utilisé 
+ 
+a. Collecte et préparation des données 
+Les données ont été extraites d'une base de données PostgreSQL. Elles comprennent les codes de 
+procédure, les libellés, les montants, les dates et les instructions associées aux actes médicaux. 
+ Les principales étapes sont : 
+• Conversion des dates au format datetime et gestion des valeurs manquantes (NaN). 
+• Calcul des fréquences et des coûts totaux par procédure. 
+• Codage des variables catégorielles (LabelEncoder) et normalisation des coûts. 
+• Séparation des données en ensembles d'apprentissage : 
+• 
+Entrainement (80 %) pour apprendre les relations entre les variables explicatives et la 
+variable cible (mnt_act) 
+• 
+Test (20 %) pour évaluer la capacité du modèle à généraliser sur de nouvelles données  
+Ce découpage est essentiel pour mesurer la performance du modèle totu en limitant le risque 
+de surapprentissage. 
+b. Modélisation et algorithmes 
+Type d’apprentissage : Apprentissage supervisé « régression ». 
+On a testé trois modèles de régression pour faire la comparaison : 
+55 
+ 
+ DecisionTree : max_depth=10, simple mais sujet à surapprentissage. 
+ Random Forest : n_estimators=100, max_depth=10, choisi pour sa robustesse. 
+ XGBoost : n_estimators=100, max_depth=10, optimisé pour erreurs 
+ 
+Figure 48: Comparaison des modéles d'apprentissage 
+c. Évaluation et Métriques 
+Les performances des modèles ont été évaluées à l’aide des métriques suivantes : 
+ R² : Proportion de variance expliquée. 
+ MSE : Erreur quadratique moyenne. 
+ RMSE : Erreur moyenne en TND. 
+ Validation croisée (cross-vall) : Stabilité des performances. 
+Le modèle Random Forest a été sélectionné comme modèle final pour les prédictions avec : 
+• 
+Le meilleur R² 
+• 
+RMSE plus faible 
+• 
+Stabilité supérieure en cross-vall 
+Il présente également un bon compromis entre précision, temps d'entraînement, et robustesse, 
+contrairement à DecisionTree (tendance à surapprendre) ou XGBoost (plus coûteux en temps). 
+56 
+ 
+ 
+Figure 49: Résultat comparés des métriques 
+ 
+d. Interprétation des résultats 
+Les prédictions donnent une répartition des dépenses comme suit : 
+• 
+Priorité élevée : 
+PH est positionné comme l’action privilégiée, avec un coût cumulé de 560 587 MTND, ce 
+qui représente une part importante des dépenses prévues. 
+• 
+Actions notables :  
+C2 (113 063 MTND) et C1 (97 202 MTND) méritent également d’être suivies, même si 
+elles sont nettement inférieures à PH. 
+• 
+Impact minimal :  
+Les actions telles que K (15 141 MTND) ont un impact limité et peuvent se voir attribuer 
+une priorité moindre. 
+57 
+ 
+ 
+Figure 50: résultat de prédiction 
+ 
+4.7  Conclusion 
+Ce chapitre a présenté la partie décisionnelle et prédictive du projet. Nous avons conçu un 
+entrepôt de données, automatisé le chargement via un pipeline Python, et créé des tableaux de 
+bord interactifs avec Power BI. Un modèle de Machine Learning a également été mis en place 
+pour prédire les coûts médicaux futurs. Ces outils offrent à la SRTB une meilleure visibilité sur 
+les dépenses et un appui concret à la prise de décision. 
+ 
+ 
+ 
+ 
+ 
+ 
+58 
+ 
+CONCLUSION GENERALE 
+ 
+Ce projet de fin d’études a permis la conception et le développement d’une application complète 
+de gestion de l’assurance groupe maladie pour la Société Régionale de Transport de Bizerte 
+(SRTB). Le système mis en place permet de gérer efficacement les différents modules : actes 
+médicaux, prestataires, agents, bulletins de soins et bordereaux d’envoi. L’ensemble de ces 
+fonctionnalités a été développé en WinDev, avec une interface conviviale et des traitements 
+adaptés aux besoins métier. 
+Au-delà du développement applicatif, ce projet intègre une dimension décisionnelle à travers la 
+mise en place d’un entrepôt de données et la création de tableaux de bord interactifs via Power 
+BI, permettant un suivi précis des indicateurs clés de performance (KPI). Cette approche facilite 
+l’analyse des dépenses de santé et la visualisation des données par direction, agence et type 
+d’acte. 
+Enfin, un modèle d’analyse prédictive basé sur l’algorithme Random Forest a été développé pour 
+anticiper les coûts médicaux futurs. Cette composante analytique offre à la SRTB un outil d’aide 
+à la décision stratégique, en identifiant les actes à forte priorité budgétaire. 
+Ce travail nous a permis de mobiliser et d’approfondir nos compétences en développement 
+logiciel, modélisation, manipulation de données et Machine Learning, tout en répondant à un 
+besoin concret d’amélioration au sein d’une entreprise réelle. Il constitue une expérience 
+enrichissante, à la fois technique et humaine, qui nous prépare efficacement à nos futures 
+carrières professionnelles. 
+ 
+ 
+ 
+ 
+59 
+ 
+Bibliographie 
+ 
+[1] SRTB:https://catalog.data.gov.tn/ar/producteurs-de-donnees/about/societe-regionale-de-
+transport-de-bizerte-srtb 
+[Consulté le 09 janvier 2025] 
+[2]  SCRUM : https://www.qrpinternational.fr/formations/certification-scrum/ 
+[Consulté le 10 janvier 2025] 
+[3]Approche agile vs waterfall:https://lentrepreneurenvous.com/ 
+[consulté le 15 janvier 2025] 
+[4]  La méthode GIMSI :https://fr.scribd.com/home 
+[consulté le 20 janvier 2025] 
+[5]Architecture MVC :https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur  
+[Consulté le 27 janvier 2025] 
+[6]WinDev Documentation :https://doc.pcsoft.fr/fr-FR/?1410087512#::text=WINDEV 
+[Consulté le 05 février 2025] 
+[7] Microsoft Power BI – Wikipedia : https://fr.wikipedia.org/wiki/Microsoft_Power_BI   
+[Consulté le 05 février 2025] 
+[8] Microsoft Word – Wikipedia : https://fr.wikipedia.org/wiki/Microsoft_Word 
+[Consulté le 05 février 2025] 
+[9] MySQL – site officiel : https://www.mysql.com/ 
+[Consulté le 05 février 2025] 
+[10] phpMyAdmin – Wikipedia : https://fr.wikipedia.org/wiki/PhpMyAdmin 
+[Consulté le 05 février 2025] 
+[11] Draw.io : https://www.draw.io 
+[Consulté le 18 Mars 2025] 
+[12] Python – Wikipedia : https://fr.wikipedia.org/wiki/Python_(langage) 
+[Consulté le 25 Avril 2025] 
+[13] VS-code-wikipedia:https://en.wikipedia.org/wiki/Visual_Studio_Code 
+Consulté le 05 février 2025 
+[14] StarUML :https://fr.wikipedia.org/wiki/StarUML 
+[Consulté le 15 Mars 2025] 
+[15] Architecture d’un système décisionnel :  https://stph.scenari-
+community.org/dwh/int/co/intUC015archi.html 
+[Consulté le 02 Mai 2025] 
+[16] Quilbot (site de reformulation) :https://quillbot.com/ 
+ 
+60 
+ 
+ 
+RÉSUMÉ 
+Ce projet final vise à développer une application de gestion 
+d'assurance groupe maladie pour la Société Régionale de Transport de 
+Bizerte, intégrant des outils de business intelligence (BI) et d'analyse 
+prédictive. Cette solution permet de gérer les actes médicaux, les 
+prestataires de soins et les bulletins de soins, tout en fournissant des 
+tableaux de bord interactifs basés sur Power BI. De plus, nous avons 
+mis en œuvre un modèle d'apprentissage automatique pour prédire les 
+dépenses médicales futures et optimiser la prise de décision. 
+ABSTRACT 
+This final-year project aims to develop a health insurance 
+management application for SRTB, integrating Business Intelligence 
+(BI) and predictive analytics. The system manages medical acts, 
+providers, and care forms, and provides interactive dashboards using 
+Power BI. A Machine Learning model was implemented to predict 
+future medical costs and support better decision-making. 
